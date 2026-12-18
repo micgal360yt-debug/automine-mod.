@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Organize project folders
+      - name: Organize project folders & fix API
         run: |
           mkdir -p src/main/java/com/example/automine
           mkdir -p src/main/resources/assets/automine/lang
@@ -17,6 +17,10 @@ jobs:
           mv fabric.mod.json src/main/resources/
           mv en_us.json src/main/resources/assets/automine/lang/
           echo 'rootProject.name = "automine"' >> settings.gradle
+          sed -i 's/previousSlot = player.getInventory().selectedSlot;/previousSlot = player.getInventory().getSelectedSlot();/g' src/main/java/com/example/automine/AutoMineClient.java
+          sed -i 's/player.getInventory().selectedSlot = slot;/player.getInventory().setSelectedSlot(slot);/g' src/main/java/com/example/automine/AutoMineClient.java
+          sed -i 's/player.getInventory().selectedSlot = previousSlot;/player.getInventory().setSelectedSlot(previousSlot);/g' src/main/java/com/example/automine/AutoMineClient.java
+          sed -i 's/player.getPos()/new net.minecraft.util.math.Vec3d(player.getX(), player.getY(), player.getZ())/g' src/main/java/com/example/automine/AutoMineClient.java
       - uses: actions/setup-java@v4
         with:
           java-version: '21'
