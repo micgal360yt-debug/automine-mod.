@@ -16,6 +16,7 @@ jobs:
           mv AutoMineClient.java src/main/java/com/example/automine/
           mv fabric.mod.json src/main/resources/
           mv en_us.json src/main/resources/assets/automine/lang/
+          echo 'rootProject.name = "automine"' >> settings.gradle
       - uses: actions/setup-java@v4
         with:
           java-version: '21'
